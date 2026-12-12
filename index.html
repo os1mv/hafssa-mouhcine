@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#541019">
+<title>Mouhcine Sabri & Hafsa Majoug — Notre mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="heart-rain" aria-hidden="true"></div>
+
+<!-- Separate invitation cover -->
+<section class="cover" id="cover" aria-label="Invitation">
+  <div class="cover-glow"></div>
+  <div class="cover-card">
+    <img class="cover-flower flower-left" src="assets/flowers-tall.png" alt="">
+    <img class="cover-flower flower-right" src="assets/flowers-tall.png" alt="">
+    <div class="seal"><span>♥</span></div>
+    <div class="cover-names">Mouhcine Sabri <span>&amp;</span> Hafsa Majoug</div>
+    <div class="ornament"><i></i><b>❦</b><i></i></div>
+    <div class="cover-date">29 janvier 2027</div>
+    <div class="cover-greeting">Chers invité</div>
+    <button class="open-btn" id="openBtn">Ouvrir</button>
+  </div>
+</section>
+
+<main id="invitation" class="invitation" aria-hidden="true">
+  <header class="top-intro reveal">
+    <div class="tiny-kicker">N O T R E &nbsp; M A R I A G E</div>
+    <div class="envelope-photo">
+      <img class="envelope" src="assets/paper-card.png" alt="">
+      <img class="hero-couple" src="assets/couple-closeup.png" alt="Mouhcine et Hafsa">
+      <span class="gold-seal">♡</span>
+    </div>
+    <h1>Mouhcine Sabri <span>&amp;</span> Hafsa Majoug</h1>
+    <p class="script-line">Une histoire, un amour, une vie...</p>
+  </header>
+
+  <section class="family-section reveal">
+    <img class="edge-flower left-edge" src="assets/flowers-tall.png" alt="">
+    <div class="burgundy-panel family-panel">
+      <p class="section-kicker">CÉRÉMONIE DE MARIAGE</p>
+      <div class="parents">
+        <div><small>M. et Mme</small><strong>Mustapha<br>Naima</strong><address>Hay Massira 2 Rue 43 N 22<br>Casablanca</address></div>
+        <div><small>M. et Mme</small><strong>Regragui<br>Kaltoum</strong><address>Hay Moulay Rachid GR 1 Rue<br>38 N 17 Casablanca</address></div>
+      </div>
+      <div class="arabic" dir="rtl">يسر عائلتينا أن تدعوكم لمشاركتنا فرحة زفاف أبنائنا، بفضل الله وتوفيقه.</div>
+      <div class="couple-names">
+        <div>Mouhcine Sabri <small>MARIÉ</small></div>
+        <span>&amp;</span>
+        <div>Hafsa Majoug <small>MARIÉE</small></div>
+      </div>
+    </div>
+    <img class="edge-flower right-edge" src="assets/flowers-tall.png" alt="">
+  </section>
+
+  <section class="gallery-section reveal">
+    <h2>GALERIE PHOTO</h2>
+    <div class="gallery-window">
+      <div class="gallery-track" id="galleryTrack">
+        <img src="assets/hands.png" alt="Moment des mariés">
+        <img src="assets/bouquet.png" alt="Bouquet de fleurs">
+        <img src="assets/couple-seated.png" alt="Mouhcine et Hafsa">
+        <img src="assets/couple-closeup.png" alt="Les mariés">
+      </div>
+    </div>
+    <div class="gallery-dots" id="galleryDots"><button class="active" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button></div>
+  </section>
+
+  <section class="reception-section reveal">
+    <img class="edge-flower reception-flower" src="assets/flowers-tall.png" alt="">
+    <div class="burgundy-panel reception-panel">
+      <p class="section-kicker">RÉCEPTION DE MARIAGE</p>
+      <p class="sub-kicker">LA RÉCEPTION AURA LIEU À :</p>
+      <div class="date-lockup">
+        <div class="time">20:00 <small>VENDREDI</small></div>
+        <div class="day">29</div>
+        <div class="month">JANVIER<br><b>2027</b></div>
+      </div>
+      <p class="count-label">Compte à rebours</p>
+      <div class="countdown" id="countdown">
+        <div><b id="days">--</b><small>JOURS</small></div><span>:</span>
+        <div><b id="hours">--</b><small>HEURES</small></div><span>:</span>
+        <div><b id="minutes">--</b><small>MIN</small></div><span>:</span>
+        <div><b id="seconds">--</b><small>SEC</small></div>
+      </div>
+      <div class="calendar-card">
+        <div class="calendar-title">Janvier 2027</div>
+        <div class="calendar-grid" id="calendar">
+          <span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span>
+          <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
+          <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+          <span>25</span><span>26</span><span>27</span><span>28</span><span class="wedding-day">29<span>♥</span></span><span>30</span><span>31</span>
+        </div>
+      </div>
+      <button class="light-pill" id="calendarBtn">Ajouter au calendrier</button>
+      <button class="light-pill rsvp-jump" data-target="guestbook">CONFIRMER LA PRÉSENCE</button>
+    </div>
+  </section>
+
+  <section class="venue-section reveal">
+    <div class="venue-art"><img src="assets/venue-building.png" alt=""></div>
+    <p class="venue-title">SALLE DE FÊTES PRÉFECTURE</p>
+    <p class="venue-sub">SIDI OTHMANE</p>
+    <p class="venue-address">HC4M+446, Casablanca 20670</p>
+    <a class="route-pill" href="https://www.google.com/maps/search/?api=1&query=HC4M%2B446%2C+Casablanca+20670" target="_blank" rel="noopener">Itinéraire <span>↗</span></a>
+  </section>
+
+  <section class="guestbook-section reveal" id="guestbook">
+    <img class="edge-flower guest-flower" src="assets/flowers-tall.png" alt="">
+    <div class="guestbook-paper">
+      <h2>LIVRE D'OR</h2>
+      <form id="guestForm">
+        <input id="guestName" required maxlength="50" placeholder="Entrez votre nom*" aria-label="Votre nom">
+        <textarea id="guestWish" required maxlength="400" placeholder="Entrez vos voeux*" aria-label="Vos vœux"></textarea>
+        <button type="submit">ENVOYER UN VŒU</button>
+      </form>
+      <div id="guestMessages" class="guest-messages">
+        <article class="guest-message"><div><b>Osama</b><time>12/12/2026</time></div><p>Congratulations to the newlyweds! May your love story be the best one you ever tell.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="closing reveal">
+    <p class="arabic" dir="rtl">يسعدنا أن تشاركونا أجمل لحظات العمر، فأنتم جزء من سعادتنا.</p>
+    <div class="footer-heart">♡</div>
+    <p>chungdoi.com</p>
+  </footer>
+</main>
+
+<div class="controls" id="controls" aria-hidden="true">
+  <button id="autoBtn" aria-label="Pause automatic scrolling" title="Auto scroll">Ⅱ</button>
+  <button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
