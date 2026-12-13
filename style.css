@@ -127,3 +127,32 @@ h1 span{display:block;font-size:29px;line-height:1.1}
 @media(min-width:700px){.cover-card{width:514px;height:735px}.top-intro{padding-top:70px}.envelope-photo{height:260px}.hero-couple{height:195px}.family-section,.reception-section,.guestbook-section{max-width:900px;margin:auto}.family-panel,.reception-panel{padding:38px 55px}.gallery-track{justify-content:center}.gallery-track img{flex-basis:28vw;width:28vw;height:260px;max-width:360px}.gallery-section{max-width:1200px;margin:auto}.venue-section{padding-top:45px}.venue-art{height:210px}.guestbook-paper{padding:34px 45px}}
 @media(max-height:720px){.cover-card{height: min(680px,82vh);min-height:520px;padding-top:24px}.cover-names{margin-top:32px}.cover-greeting{margin-top:24px}.open-btn{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* COVER BUTTON FIX: fit the entire invitation into short laptop/browser viewports. */
+.cover{padding:24px 18px}
+.cover-card{
+  height:min(735px,calc(100vh - 48px));
+  height:min(735px,calc(100svh - 48px));
+  min-height:0;
+  padding:clamp(16px,3.5svh,30px) 22px;
+  justify-content:flex-start;
+}
+.seal{width:clamp(64px,11svh,88px);height:clamp(64px,11svh,88px);font-size:clamp(32px,5.2svh,40px)}
+.cover-names{margin-top:clamp(18px,4.8svh,42px);font-size:clamp(31px,6.6vw,49px)}
+.cover-names span{font-size:clamp(23px,3.8svh,29px);margin:5px}
+.ornament{margin:clamp(12px,2.4svh,22px) 0 clamp(10px,2svh,18px)}
+.ornament i{width:clamp(38px,7vw,56px)}
+.cover-date{font-size:clamp(22px,3.9svh,29px)}
+.cover-greeting{font-size:clamp(22px,3.6svh,27px);margin-top:clamp(16px,3.4svh,30px)}
+.open-btn{font-size:clamp(22px,3.7svh,28px);padding:clamp(10px,1.8svh,14px) 48px;margin-top:clamp(16px,3.4svh,30px);flex:none}
+.cover-flower{height:clamp(145px,27svh,205px);width:clamp(105px,18vw,140px)}
+@media(max-height:560px){
+  .cover-card{padding:12px 18px}
+  .seal{width:58px;height:58px;font-size:29px}
+  .cover-names{margin-top:12px;font-size:30px}
+  .cover-names span{font-size:20px;margin:2px}
+  .ornament{margin:8px 0}
+  .cover-date{font-size:21px}
+  .cover-greeting{font-size:20px;margin-top:10px}
+  .open-btn{font-size:20px;padding:8px 38px;margin-top:10px}
+}
