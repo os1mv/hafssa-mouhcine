@@ -156,3 +156,67 @@ h1 span{display:block;font-size:29px;line-height:1.1}
   .cover-greeting{font-size:20px;margin-top:10px}
   .open-btn{font-size:20px;padding:8px 38px;margin-top:10px}
 }
+
+/* PHONE-FIRST POLISH: keep the invitation at a comfortable phone width everywhere. */
+html,body{width:100%;max-width:100%;overscroll-behavior-x:none}
+.invitation{width:100%;max-width:560px;margin:0 auto;background-attachment:scroll}
+.top-intro{padding:38px 16px 20px}
+.envelope-photo{width:100%;height:clamp(190px,58vw,270px);max-width:520px}
+.hero-couple{height:92%;width:auto;max-width:72%;object-fit:contain;object-position:center;border-width:5px;transform:rotate(-1deg)}
+.family-section,.reception-section,.guestbook-section{padding-left:14px;padding-right:14px}
+.family-panel,.reception-panel{padding:27px 17px 24px;border-radius:18px}
+.section-kicker{font-size:clamp(16px,4.8vw,21px);letter-spacing:.19em;line-height:1.35}
+.parents{gap:12px}
+.parents small{font-size:13px}
+.parents strong{font-size:clamp(18px,5.1vw,23px)}
+.parents address{font-size:clamp(9px,2.5vw,11px);overflow-wrap:anywhere}
+.arabic{font-size:clamp(18px,5vw,22px)}
+.edge-flower{width:78px;height:175px;opacity:.92}
+.left-edge{left:-27px;top:12px}
+.right-edge{right:-28px;bottom:2px}
+.reception-flower{left:-24px;top:90px;z-index:2;width:82px;height:185px;pointer-events:none}
+.reception-panel{position:relative;z-index:1}
+.gallery-section{padding:18px 0 26px;max-width:560px;margin:0 auto}
+.gallery-section h2{font-size:clamp(18px,5vw,22px);letter-spacing:.24em}
+.gallery-window{width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:11vw;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.gallery-window::-webkit-scrollbar{display:none}
+.gallery-track{display:flex;width:max-content;gap:13px;padding:4px 11vw;transition:none;transform:none!important}
+.gallery-track img{flex:0 0 min(78vw,360px);width:min(78vw,360px);height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;background:#f0e5da;border-radius:9px;scroll-snap-align:center;box-shadow:0 7px 18px #4a1b1b22}
+.gallery-dots button{width:7px;height:7px}
+.gallery-dots button.active{width:20px}
+.date-lockup{grid-template-columns:1fr 1fr 1fr;max-width:100%;gap:4px}
+.time{font-size:clamp(21px,6vw,30px)}
+.day{font-size:clamp(54px,16vw,70px)}
+.month{font-size:clamp(11px,3.4vw,14px)}
+.month b{font-size:clamp(16px,5vw,20px)}
+.countdown{gap:clamp(5px,2vw,10px)}
+.countdown>div{min-width:0;flex:1}
+.countdown b{font-size:clamp(18px,5.5vw,25px)}
+.countdown small{font-size:clamp(7px,2vw,9px)}
+.calendar-card{width:100%;padding:14px 8px 12px}
+.calendar-grid{gap:2px;font-size:clamp(9px,2.8vw,11px)}
+.calendar-grid span{height:clamp(29px,8vw,36px)}
+.wedding-day{position:relative}
+.wedding-day:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#d6b36f;right:4px;top:4px}
+.light-pill,.route-pill{min-height:44px;padding:12px 14px;font-size:10px;letter-spacing:.12em}
+.controls{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));gap:9px}
+.controls button{width:44px;height:44px;display:grid;place-items:center}
+.controls button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#autoBtn svg path:last-child{fill:none}
+.guestbook-paper{padding:24px 14px 20px}
+.venue-section{padding:20px 16px 40px}
+.venue-art{height:clamp(125px,42vw,190px)}
+@media(min-width:700px){
+  .invitation{max-width:560px}
+  .gallery-section{max-width:560px}
+  .gallery-track{padding-inline:70px}
+  .gallery-track img{flex-basis:340px;width:340px}
+}
+@media(max-width:360px){
+  .family-panel,.reception-panel{padding-left:12px;padding-right:12px}
+  .parents{gap:8px}
+  .parents strong{font-size:17px}
+  .section-kicker{letter-spacing:.14em}
+  .gallery-track{padding-inline:8vw}
+  .gallery-track img{flex-basis:84vw;width:84vw}
+}

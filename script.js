@@ -18,12 +18,17 @@ for(let i=0;i<26;i++){
 const cover=$("#cover"), invitation=$("#invitation"), controls=$("#controls");
 let autoOn=false, autoTimer=null, manualPause=0, sectionIndex=0;
 const scrollSections=()=>$$(".invitation > section, .invitation > header");
+function setAutoIcon(paused){
+  $("#autoBtn").innerHTML=paused
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+}
 function startAuto(){
-  autoOn=true;$("#autoBtn").textContent="Ⅱ";$("#autoBtn").setAttribute("aria-label","Pause automatic scrolling");
+  autoOn=true;setAutoIcon(false);$("#autoBtn").setAttribute("aria-label","Pause automatic scrolling");
   scheduleAuto();
 }
 function stopAuto(){
-  autoOn=false;clearTimeout(autoTimer);$("#autoBtn").textContent="▶";$("#autoBtn").setAttribute("aria-label","Resume automatic scrolling");
+  autoOn=false;clearTimeout(autoTimer);setAutoIcon(true);$("#autoBtn").setAttribute("aria-label","Resume automatic scrolling");
 }
 function scheduleAuto(){
   clearTimeout(autoTimer);
@@ -73,14 +78,23 @@ function updateCountdown(){
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
-// Gallery carousel, autoplay plus clickable dots.
-const track=$("#galleryTrack"), slides=$$("img",track), dots=$$("#galleryDots button");
-let galleryIndex=0;
-function showGallery(i){galleryIndex=(i+slides.length)%slides.length;const slide=slides[galleryIndex];const offset=slide.offsetLeft-track.parentElement.offsetLeft-(track.parentElement.clientWidth-slide.clientWidth)/2;track.style.transform=`translateX(${-Math.max(0,offset)}px)`;dots.forEach((d,n)=>d.classList.toggle("active",n===galleryIndex))}
-dots.forEach((d,i)=>d.addEventListener("click",()=>showGallery(i)));
-setInterval(()=>showGallery(galleryIndex+1),4300);
-window.addEventListener("resize",()=>showGallery(galleryIndex));
-
+// Mobile-first gallery: native horizontal swipe/scroll-snap, with dots and gentle autoplay.
+const galleryWindow=$(".gallery-window"), track=$("#galleryTrack"), slides=$$("img",track), dots=$$("#galleryDots button");
+let galleryIndex=0, galleryTouched=false;
+function showGallery(i, smooth=true){
+  galleryIndex=(i+slides.length)%slides.length;
+  slides[galleryIndex].scrollIntoView({behavior:smooth?"smooth":"auto",block:"nearest",inline:"center"});
+  dots.forEach((d,n)=>d.classList.toggle("active",n===galleryIndex));
+}
+dots.forEach((d,i)=>d.addEventListener("click",()=>{galleryTouched=true;showGallery(i)}));
+galleryWindow.addEventListener("scroll",()=>{
+  const center=galleryWindow.getBoundingClientRect().left+galleryWindow.clientWidth/2;
+  let best=0,dist=Infinity;
+  slides.forEach((slide,i)=>{const r=slide.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;best=i}});
+  galleryIndex=best;dots.forEach((d,n)=>d.classList.toggle("active",n===best));
+},{passive:true});
+galleryWindow.addEventListener("touchstart",()=>{galleryTouched=true},{passive:true});
+setInterval(()=>{if(!galleryTouched && invitation.classList.contains("opened"))showGallery(galleryIndex+1)},5200);
 // Add-to-calendar .ics download.
 $("#calendarBtn").addEventListener("click",()=>{
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invitation//Mouhcine and Hafsa//FR","BEGIN:VEVENT","UID:mouhcine-hafsa-20270129@wedding.local","DTSTAMP:20261212T120000Z","DTSTART;TZID=Africa/Casablanca:20270129T200000","DTEND;TZID=Africa/Casablanca:20270130T020000","SUMMARY:Mariage de Mouhcine Sabri et Hafsa Majoug","LOCATION:Salle de Fêtes Préfecture\\, Sidi Othmane\\, Casablanca","DESCRIPTION:Nous serions heureux de célébrer avec vous.","END:VEVENT","END:VCALENDAR"].join("\r\n");
